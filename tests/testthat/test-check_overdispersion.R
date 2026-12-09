@@ -557,3 +557,11 @@ test_that("check_overdispersion, merMod and negbin handle na.action = na.exclude
   expect_false(is.na(nb_res_excl$chisq_statistic))
   expect_equal(nb_res_excl$chisq_statistic, nb_res_omit$chisq_statistic, tolerance = 1e-6)
 })
+
+test_that("check_overdispersion, plot for glm without simulated residuals", {
+  skip_if_not_installed("see", minimum_version = "0.9.1")
+  m <- glm(count ~ spray, data = InsectSprays, family = poisson)
+  out <- check_overdispersion(m, residual_type = "normal")
+  expect_false(isTRUE(attr(out, "simulated")))
+  expect_s3_class(plot(out), "ggplot")
+})
