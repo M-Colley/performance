@@ -40,6 +40,12 @@
 
 ## Bug fixes
 
+* `plot()` for `check_overdispersion()` results no longer fails when the test
+  did not use simulated residuals, e.g. for Poisson `glm()` models.
+
+* `print()` for `check_heteroscedasticity()` results of `glm()` and non-linear
+  `glmmTMB` models no longer fails and reports that only a plot is available.
+
 * `check_model()` falls back to model residuals for the default Q-Q plot if
   it cannot simulate residuals, as with some ordered categorical GAMs (#794).
 
