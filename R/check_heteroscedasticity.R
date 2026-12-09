@@ -140,8 +140,7 @@ print.check_heteroscedasticity <- function(x, ...) {
   # no formal test available, only plots
   if (is.na(x)) {
     insight::print_color(
-      "No test available for this model family. Please use `plot()`.
-",
+      "No test available for this model family. Please use `plot()`.\n",
       "yellow"
     )
     return(invisible(x))
